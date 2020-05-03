@@ -1,7 +1,10 @@
 # Welcome to the StackInjector wiki!
 
+
+![dotnetstandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net) 
+![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp)
 ![GitHub](https://img.shields.io/github/license/jacopowolf/stackinjector)
-![csharp](https://img.shields.io/badge/-Standard_2.1-purple?logo=.net) 
+
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo.svg" width="40%" /> 
