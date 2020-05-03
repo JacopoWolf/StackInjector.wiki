@@ -3,7 +3,8 @@
 
 ![dotnetstandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net) 
 ![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp)
-![GitHub](https://img.shields.io/github/license/jacopowolf/stackinjector)
+![Nuget](https://img.shields.io/nuget/v/StackInjector?logo=nuget)
+![licence](https://img.shields.io/github/license/jacopowolf/stackinjector)
 
 
 <p align="center">
