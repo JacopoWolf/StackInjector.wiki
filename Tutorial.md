@@ -7,7 +7,7 @@
 
 StackInjector treats dependency injection as an object itself.
 
-A **stack** of automatically instantiated and injected dependencies is wrapped in a `StackWrapper`, of which you can call the `EntryPoint()` method that starts the whole logic og your application.
+A **stack** of automatically instantiated and injected dependencies is wrapped in a `StackWrapper`, of which you can call the `EntryPoint()` method that starts the whole logic of your application.
 
 ## Your first app
 
