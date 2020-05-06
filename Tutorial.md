@@ -3,6 +3,9 @@
     StackInjector Tutorial
 </h1>
 
+- [The basic concept](#the-basic-concept)
+- [Your first app](#your-first-app)
+
 ## The basic concept
 
 StackInjector treats dependency injection as an object itself.
