@@ -1,16 +1,43 @@
 <h1> 
     <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo_notext.svg" height="35px" /> 
-    StackInjector Tutorial
+    StackInjector Tutorial - Synchronous 
 </h1>
 
-- [The basic concept](#the-basic-concept)
+- [Basics](#basics)
+- [Important concepts](#important-concepts)
 - [Your first app](#your-first-app)
+  - [Notes](#notes)
+- [Versioning](#versioning)
+  - [Notes](#notes-1)
 
-## The basic concept
+## Basics
 
 StackInjector treats dependency injection as an object itself.
 
 A **stack** of automatically instantiated and injected dependencies is wrapped in a `StackWrapper`, of which you can call the `EntryPoint()` method that starts the whole logic of your application.
+
+Everything starts from an **entry point**, and from that everything is instantiated and injected upon need, following a structure like in the example below:
+
+
+```txt
+--- example ---
+
+|Service| 
+    ↑      ↖
+|Service| |Service|
+    ↑        ↑
+     |ENTRY|        
+```
+
+
+## Important concepts
+
+- Classes are **services** for other classes, except for the entry point, which can be considered like the "Main" of the stack.
+- Service classes MUST be explicitly marked with `[Service]`, otherwise an exception is thrown. 
+- injected dependencies must be explicitly marked with `[Served]`, otherwise they'll be left to `null`.
+- `Injector.From<T>()` accepts only a type of class/interface extending `IStackEntryPoint`.
+- `IStackEntryPoint.EntryPoint()` must return an object. If in your logic there's no return type, `return null`.
+
 
 ## Your first app
 
@@ -81,10 +108,57 @@ class MyAwesomeFilter : IAwesomeFilter
 }
 ```
 
+### Notes
 
-Now breaking down a couple of concepts:
-- service classes must be explicitly marked with `[Service]`, otherwise an exception is thrown. 
-*This behaviour is possible to modify by changing the `StackWrapperSettings` options.*
-- injected dependencies must be explicitly marked with `[Served]`, otherwise they'll be left to `null`.
-- `Injector.From<T>()` accepts only a type of class/interface extending `IStackEntryPoint`.
-- `IStackEntryPoint.EntryPoint()` must return an object. If in your logic there's no return type, `return null`.
+- it's not necessary to mark an entry point with `[Service]` if the stack uses directly the class instead of its interface as entry point
+
+
+## Versioning
+
+It is possible to request a specific implementation of a class, and to override a service and change only some methods during testing.
+
+Consider the following example:
+
+```cs
+
+interface IMyService 
+{ 
+    int SomeMethod(); 
+    int AwesomeCall();
+}
+
+[Service(Version=1.0)]
+class MyBasicImplementation : IMyService
+{
+    public int SomeMethod() => 42;
+    public virtual int AwesomeCall() => 127;
+}
+
+[Service(Version=2.0)]
+class MyAdvancedImplementation : MyBasicImplementation
+{
+    public override int AwesomeCall() => 128;
+}
+
+```
+
+When you want to specify the implementation, you can directly note the specific class property with `[Served]`, like the following:
+```cs
+[Served]
+MyAdvancedImplementation MyService {get; set;}
+```
+
+Or you can change the version of the service by generically calling a target version
+
+```cs
+[Served(TargetVersion=2.0)]
+IMyService MyService {get; set;}
+```
+
+Both method will assign an instance of *MyAdvancedImplementation* to the field.
+This can also be controlled with a field specific targeting method.
+
+
+### Notes
+
+- if not specified, the default version of a service is `-0.0` and the default service version is `0.0`
