@@ -63,7 +63,8 @@ class MySimpleAppBase : IMyAppBase
         for ( int i = 0; i < 100; i++ )
             this.ListenForInput();
 
-        // since EntryPoint must return an object, if you don't return anything simply return null
+        // since EntryPoint must return an object
+        // if you don't return anything simply return null
         return null;
     }
 }
