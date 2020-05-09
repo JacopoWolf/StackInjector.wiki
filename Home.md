@@ -19,9 +19,7 @@ Here the main features:
 - **Explicit**, with `[Service]` and `[Served]` attributes required by default
 - **You control the data flow**
 - **Versioning** of implementations
+- **Asyncronous Wrappers**
 
 Here the features you'll find in future releases:
-- Asyncronous Start ![](https://img.shields.io/badge/-planned-yellowgreen)
-- Asyncronous workload manager ![](https://img.shields.io/badge/-planned-yellowgreen)
 - Dependency graph
-
