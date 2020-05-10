@@ -1,6 +1,6 @@
 <h1> 
     <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo_notext.svg" height="35px" /> 
-    StackInjector Tutorial - Synchronous 
+    StackInjector Tutorial - Introduction
 </h1>
 
 - [Basics](#basics)
