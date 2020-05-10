@@ -115,7 +115,7 @@ IAsyncStackWrapper asyncWrapper;
 // OR
 
 [Served]
-IStackWrapper asyncWrapper;
+IStackWrapper wrapper;
 ```
 
 Then, from your entry point you can initialize a contained structure within itself, and the instances will be re-utilized the next time you clone it. 
