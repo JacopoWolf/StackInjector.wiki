@@ -1,7 +1,7 @@
 # Welcome to the StackInjector wiki!
 
 
-![dotnetstandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net) 
+![dotNetStandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net) 
 ![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp)
 ![Nuget](https://img.shields.io/nuget/vpre/StackInjector?logo=nuget)
 ![licence](https://img.shields.io/github/license/jacopowolf/stackinjector)
@@ -15,11 +15,11 @@
 Here the main features:
 - **Easy-to-use**
 - **Managed**, everything is wrapped in a `StackWrapper`
-- **Highly-customizable** behaviour
+- **Highly-customizable** behavior
 - **Explicit**, with `[Service]` and `[Served]` attributes required by default
 - **You control the data flow**
 - **Versioning** of implementations
-- **Asyncronous Wrappers**
+- **Asynchronous Wrappers**
 
 Here the features you'll find in future releases:
 - Dependency graph
