@@ -167,4 +167,4 @@ This can also be controlled with a field specific targeting method.
 
 ---
 
-[continue](Tutorial_Advanced.md)
+[continue](https://github.com/JacopoWolf/StackInjector/wiki/Tutorial_Advanced)
