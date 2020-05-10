@@ -40,7 +40,7 @@ class MyElaborationEntryPoint : IAsyncStackEntryPoint
 
     
 
-    public async Task<object> Digest ( object item, CancellationToken cancellationToken )
+    public async Task<object> Digest (object item, CancellationToken cancellationToken)
     {
         // unfortunately for now you have to cast objects in entry points.
         // note that this can also be any object of choice, 
@@ -121,7 +121,7 @@ IStackWrapper asyncWrapper;
 Then, from your entry point you can initialize a contained structure within itself, and the instances will be re-utilized the next time you clone it. 
 
 ```cs
-using var clonedAsyncWrapper = this.wrapper.AsyncFromStructure<AnotherAsyncEntryPoint>();
+using var clonedAsyncWrapper = this.wrapper.AsyncFromStructure<SomeAsyncEntryPoint>();
 ```
 
 obviously there's also a method for synchronous wrappers
