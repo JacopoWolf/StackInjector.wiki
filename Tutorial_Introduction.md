@@ -61,6 +61,7 @@ let's now define `IMyAppBase` and an implementation. Let's then add another clas
 
 ```cs
 using StackInjector;
+using StackInjector.Attributes;
 
 interface IMyAppBase : IStackEntryPoint
 {
@@ -162,3 +163,8 @@ This can also be controlled with a field specific targeting method.
 ### Notes
 
 - if not specified, the default version of a service is `-0.0` and the default service version is `0.0`
+
+
+---
+
+[continue](Tutorial_Advanced.md)
