@@ -19,7 +19,6 @@
 It's possible to use an `IAsyncStackWrapper` to asynchronously perform tasks starting from a specific entry point.
 
 The way this works, is that you **submit** an object to elaborate, and somewhere else in your code you can wait asynchronously for the results.
-asynchronous
 
 ### Your first asynchronous stack
 
