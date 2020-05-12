@@ -17,9 +17,12 @@ Here the main features:
 - **Managed**, everything is wrapped in a `StackWrapper`
 - **Highly-customizable** behavior
 - **Explicit**, with `[Service]` and `[Served]` attributes required by default
-- **You control the data flow**
+- **Simple asynchronous development**, using an `await foreach` on a `IAsyncEnumerable` of completed tasks
+
+Here some other things about this framework you might like:
+- **Control of the data flow**
 - **Versioning** of implementations
-- **Asynchronous Wrappers**
+- **Object life management** by implementing `IDisposable` 
 
 Here the features you'll find in future releases:
 - Dependency graph
