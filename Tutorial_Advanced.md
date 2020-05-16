@@ -3,6 +3,7 @@
     StackInjector Tutorial - Advanced
 </h1>
 
+![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/tutorial)
 
 - [Asynchronous Stacks](#asynchronous-stacks)
   - [Basics](#basics)
