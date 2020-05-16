@@ -3,7 +3,8 @@
     StackInjector Wiki - Default Settings
 </h1>
 
-![Nuget](https://img.shields.io/nuget/v/StackInjector?logo=nuget)
+![Nuget](https://img.shields.io/nuget/vpre/StackInjector?logo=nuget)
+![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/settings)
 
 | name                                |                         type | default value |                                                   description                                                    |
 | :---------------------------------- | ---------------------------: | :------------ | :--------------------------------------------------------------------------------------------------------------: |
