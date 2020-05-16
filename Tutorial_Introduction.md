@@ -3,6 +3,8 @@
     StackInjector Tutorial - Introduction
 </h1>
 
+![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/tutorial)
+
 - [Basics](#basics)
 - [Important concepts](#important-concepts)
 - [Your first app](#your-first-app)
