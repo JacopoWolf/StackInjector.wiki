@@ -32,13 +32,14 @@ Everything starts from an **entry point**, and from that everything is instantia
      |ENTRY|        
 ```
 
+Another important concept for this library, different from other dependency injection libraries, is that everything must be explicit, no behaviour should be hidden and no action should be performed without the user knowing it.
 
 ## Important concepts
 
 - Classes are **services** for other classes, except for the entry point, which can be considered like the "Main" of the stack.
 - Service classes MUST be explicitly marked with `[Service]`, otherwise an exception is thrown. 
-- injected dependencies must be explicitly marked with `[Served]`, otherwise they'll be left to `null`.
-- `Injector.From<T>()` accepts only a type of class/interface extending `IStackEntryPoint`.
+- injected dependencies must be explicitly marked with `[Served]`, otherwise they'll be left to `null`. This behaviour can be modified with the *Serving* parameter of the `[Served]` attribute. 
+- `Injector.From<T>()` accepts only a type of class/interface extending `IStackEntryPoint`, same for asyncronous wrappers. Covered in the advanced tutorial.
 - `IStackEntryPoint.EntryPoint()` must return an object. If in your logic there's no return type, `return null`.
 
 
