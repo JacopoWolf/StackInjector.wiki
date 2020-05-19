@@ -115,24 +115,31 @@ IAsyncStackWrapper asyncWrapper;
 // OR
 
 [Served]
-IStackWrapper wrapper;
+ICloneableCore wrapper;
 ```
 
-Then, from your entry point you can initialize a contained structure within itself, and the instances will be re-utilized the next time you clone it. 
+Then, from your entry point you can initialize a contained structure within itself, and it will share the already elaborated structure of the cloned wrapper.
 
 ```cs
-using var clonedAsyncWrapper = this.wrapper.AsyncFromStructure<SomeAsyncEntryPoint>();
-```
-
-obviously there's also a method for synchronous wrappers
-
-```cs
-var clonedWrapper = this.wrapper.FromStructure<AnotherEntryPoint>();
+using var clonedWrapper = 
+    this.wrapper
+    .CloneCore()
+    .ToWrapper<AnotherEntryPoint>();
 clonedWrapper.Start();
 ```
 
+obviously there's also a method for asynchronous wrappers
+
+```cs
+using var clonedAsyncWrapper = 
+    this.wrapper
+    .CloneCore()
+    .ToAsyncWrapper<MyAsyncEntryPoint>();
+```
+
+
 ### Notes
 
-- cloning a wrapper when instantiating it inside another wrapper is faster.
-- you can override the settings on the clone.
-- when cloning, the database of instances becomes shared, meaning that if you exit/dispose of an inner wrapper, all of the instances will still be alive in the outer wrapper database (see [issue #34](https://github.com/JacopoWolf/StackInjector/issues/34)).
+- cloning a wrapper when instantiating it inside another wrapper is faster, because it doesn't re-read the assembly
+- you can override the settings on the clone passing a new one as parameter
+- when cloning, the database of instances becomes shared, meaning that if you exit/dispose of an inner wrapper, all of the instances will still be alive in the outer wrapper database, unless you specify to dispose of them when the inner wrapper gets disposed with `TrackInstantiationDiff`

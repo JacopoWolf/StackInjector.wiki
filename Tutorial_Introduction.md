@@ -9,6 +9,7 @@
 - [Important concepts](#important-concepts)
 - [Your first app](#your-first-app)
   - [Notes](#notes)
+- [Customize settings](#customize-settings)
 - [Versioning](#versioning)
   - [Notes](#notes-1)
 
@@ -116,6 +117,29 @@ class MyAwesomeFilter : IAwesomeFilter
 - it's not necessary to mark an entry point with `[Service]` if the stack uses directly the class instead of its interface as entry point
 
 
+## Customize settings
+
+You might want to change some of the default behaviors, or you might want to register a different assembly.
+This could be achieved simply by specifying a new `StackWrapperSettings`.
+
+To create a new one, the best practice is to get the default one and edit it from there.
+```cs
+using StackInjector.Settings;
+```
+```cs
+// example
+var settings = 
+    StackWrapperSettings.Default
+    .WhenNoMoreTasks( AsyncWaitingMethod.Timeout, 10000 )
+    .TrackInstantiationDiff()
+    .VersioningMethod( ServedVersionTargetingMethod.LatestMajor );
+```
+
+Every method returns the modified settings. 
+
+See more in the [default settings](https://github.com/JacopoWolf/StackInjector/wiki/Default-Settings) page
+
+
 ## Versioning
 
 It is possible to request a specific implementation of a class, and to override a service and change only some methods during testing.
@@ -151,20 +175,23 @@ When you want to specify the implementation, you can directly note the specific 
 MyAdvancedImplementation MyService {get; set;}
 ```
 
-Or you can change the version of the service by generically calling a target version
+Or you can change the version of the service by generically calling a target version and specifying how you would like the versioning to be performed.
 
 ```cs
-[Served(TargetVersion=2.0)]
+[Served(TargetVersion=2.0, VersioningMethod=ServedVersionTargetingMethod.LatestMinor)]
 IMyService MyService {get; set;}
 ```
 
-Both method will assign an instance of *MyAdvancedImplementation* to the field.
-This can also be controlled with a field specific targeting method.
+Both methods will assign an instance of *MyAdvancedImplementation* to the field.
+This can also be controlled with a field specific targeting method (Exact, LatestMajor, LatestMinor. If not specified it will be left to none)
 
 
 ### Notes
 
-- if not specified, the default version of a service is `-0.0` and the default service version is `0.0`
+- if multiple classes share the same version number, the one first defined in the assembly will be chosen. This is also the default behavior of not versioning.
+- if not specified, the default version of a service is `-0.0` and the default served target version version is `0.0`
+- it's possible to use negative doubles to represent services in libraries that can be overridden by any class using said library, since even a 1.0 will be preferred
+- consider that defining a default versioning method (different from None) in the settings might slow down initialization, since research across all classes is performed to find the best one for each property or field, with an approximate total execution of *O((n\*m)^2) with n=all classes; m=all properties and fields*. If versioning is requested only for one property, then it's not a big deal, since a single search is performed *O(n)*
 
 
 ---
