@@ -17,7 +17,7 @@
 | VersioningMethod (method,**bool @override**)       |                         bool | false         |                             if true, the targeting method specified in `[Served]` will be overridden with the one specified in this settings                              |
 | TrackInstantiationDiff (**bool track**,bool)       |                         bool | false         |                                                                  If true, track new instantiated objects                                                                  |
 | TrackInstantiationDiff (bool,**bool callDispose**) |                         bool | true          | if both this and *track instantiated objects* are true, then when disposing of this wrapper `Dispose()` will also be called on all diff instances implementing *IDispose* |
-| WhenNoMoreTasks (**method**,int)                   |           AsyncWaitingMethod | Wait          |                                             behaviour for when `IAsyncStackWrapper.Elaborated()` runs out of tasks to execute                                             |
+| WhenNoMoreTasks (**method**,int)                   |           AsyncWaiting Method | Wait          |                                             behaviour for when `IAsyncStackWrapper.Elaborated()` runs out of tasks to execute                                             |
 | WhenNoMoreTasks (method,**int timer**)             |                          int | 1000          |                time in milliseconds to wait for new tasks to be submitted before exiting the `Elaborated()` loop. Bound to `AsyncWaitingMethod.WaitDelay`                 |
 
 
