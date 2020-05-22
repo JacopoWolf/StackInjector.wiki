@@ -89,7 +89,7 @@ whenever you want to stop serving items, remember asyncWrapper is an `IDisposabl
 ### Notes
 
 - an `IAsyncStackWrapper` is not an `IStackWrapper`. They're two different types.
-- `IAsyncStackWrapper.Elaborated<T>()` will **wait indefinitely** for new tasks to be submitted if everything has been done. Remember to **stop it** by disposing the wrapper somewhere else in your code or by breaking the loop with `break;` in a custom condition.
+- `IAsyncStackWrapper.Elaborated<T>()` will **wait indefinitely**, unless the relative setting is modified, for new tasks to be submitted if everything has been done. Remember to **stop it** by disposing the wrapper somewhere else in your code or by breaking the loop with `break;` in a custom condition.
 - You should check che cancellation token in the `Digest` method, and if you use Task.Run() remember to pass it as a parameter.
 
 
