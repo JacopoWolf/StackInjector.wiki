@@ -10,7 +10,6 @@
   - [Your first asynchronous stack](#your-first-asynchronous-stack)
   - [Notes](#notes)
 - [Cloning a structure](#cloning-a-structure)
-  - [Notes](#notes-1)
 
 
 ## Asynchronous Stacks
@@ -133,7 +132,7 @@ using var clonedAsyncWrapper =
 ```
 
 
-### Notes
+**Notes**
 
 - cloning a wrapper when instantiating it inside another wrapper is faster, because it doesn't re-read the assembly
 - you can override the settings on the clone passing a new one as parameter
