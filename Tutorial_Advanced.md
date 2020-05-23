@@ -103,7 +103,7 @@ You can do this by having a field or property of the generic structure cloning i
 
 ```cs
 [Served]
-IStackWrapperStructure wrapper;
+ICloneableCore wrapper;
 ```
 
 Or if you know the type of wrapper your class will be wrapped in, you can specify the interface. 
@@ -111,11 +111,6 @@ Or if you know the type of wrapper your class will be wrapped in, you can specif
 ```cs
 [Served]
 IAsyncStackWrapper asyncWrapper;
-
-// OR
-
-[Served]
-ICloneableCore wrapper;
 ```
 
 Then, from your entry point you can initialize a contained structure within itself, and it will share the already elaborated structure of the cloned wrapper.
