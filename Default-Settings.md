@@ -19,7 +19,7 @@
 | TrackInstantiationDiff (bool,**bool callDispose**) |                          bool | true          | if both this and *track instantiated objects* are true, then when disposing of this wrapper `Dispose()` will also be called on all diff instances implementing *IDispose* |
 | WhenNoMoreTasks (**method**,int)                   |           AsyncWaiting Method | Wait          |                                             behaviour for when `IAsyncStackWrapper.Elaborated()` runs out of tasks to execute                                             |
 | WhenNoMoreTasks (method,**int timer**)             |                           int | 1000          |                time in milliseconds to wait for new tasks to be submitted before exiting the `Elaborated()` loop. Bound to `AsyncWaitingMethod.WaitDelay`                 |
-| ServeIEnumerables ( **bool** )                     |                          bool | true          |                                           Allows `IEnumerable<T>` to be injected with a list of every service implementing `T`                                            |
+| ServeIEnumerables (**bool**)                     |                          bool | true          |                                           Allows `IEnumerable<T>` to be injected with a list of every service implementing `T`                                            |
 
 
 
