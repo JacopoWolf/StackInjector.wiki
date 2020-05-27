@@ -7,13 +7,13 @@
 ![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
 ![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
 
-- [Basics :mortar_board:](#basics-)
-- [Important concepts :heavy_exclamation_mark:](#important-concepts-️)
-- [Your first app :factory:](#your-first-app-)
-- [Customize settings :gear:](#customize-settings-️)
-- [Versioning :1234:](#versioning-)
+- [Basics](#basics)
+- [Important concepts](#important-concepts)
+- [Your first app](#your-first-app)
+- [Customize settings](#customize-settings)
+- [Versioning](#versioning)
 
-## Basics :mortar_board:
+## Basics
 
 StackInjector treats dependency injection as an object itself.
 
@@ -34,7 +34,7 @@ Everything starts from an **entry point**, and from that everything is instantia
 
 Another important concept for this library, different from other dependency injection libraries, is that everything must be explicit, no behaviour should be hidden and no action should be performed without the user knowing it.
 
-## Important concepts :heavy_exclamation_mark:
+## Important concepts 
 
 - Classes are **services** for other classes, except for the entry point, which can be considered like the "Main" of the stack.
 - Service classes MUST be explicitly marked with `[Service]`, otherwise an exception is thrown. 
@@ -43,7 +43,7 @@ Another important concept for this library, different from other dependency inje
 - `IStackEntryPoint.EntryPoint()` must return an object. If in your logic there's no return type, `return null`.
 
 
-## Your first app :factory:
+## Your first app
 
 To start, include **StackInjector** in your dependencies.
 
@@ -118,7 +118,7 @@ class MyAwesomeFilter : IAwesomeFilter
 - it's not necessary to mark an entry point with `[Service]` if the stack uses directly the class instead of its interface as entry point
 
 
-## Customize settings :gear:
+## Customize settings
 
 You might want to change some of the default behaviors, or you might want to register a different assembly.
 This could be achieved simply by specifying a new `StackWrapperSettings`.
@@ -141,7 +141,7 @@ Every method returns the modified settings.
 See more in the [default settings](https://github.com/JacopoWolf/StackInjector/wiki/Default-Settings) page
 
 
-## Versioning :1234:
+## Versioning
 
 It is possible to request a specific implementation of a class, and to override a service and change only some methods during testing.
 

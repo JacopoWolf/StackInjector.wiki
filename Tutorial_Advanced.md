@@ -8,21 +8,21 @@
 ![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
 
 
-- [Asynchronous Stacks :twisted_rightwards_arrows:](#asynchronous-stacks-)
+- [Asynchronous Stacks](#asynchronous-stacks)
   - [Basics](#basics)
   - [Your first asynchronous stack](#your-first-asynchronous-stack)
   - [Notes](#notes)
-- [Special Injections :art:](#special-injections-)
+- [Special Injections](#special-injections)
   - [Access the wrapper from within](#access-the-wrapper-from-within)
   - [Find all in `IEnumerable<IService>`](#find-all-in-ienumerableiservice)
-- [Find a service :mag:](#find-a-service-)
-- [Cloning a structure :busts_in_silhouette:](#cloning-a-structure-)
-- [Generics :inbox_tray:](#generics-)
+- [Find a service](#find-a-service)
+- [Cloning a structure](#cloning-a-structure)
+- [Generics](#generics)
   - [Synchronous](#synchronous)
   - [Asynchronous](#asynchronous)
 
 
-## Asynchronous Stacks :twisted_rightwards_arrows:
+## Asynchronous Stacks
 
 ### Basics
 
@@ -102,7 +102,7 @@ whenever you want to stop serving items, remember asyncWrapper is an `IDisposabl
 - You should check che cancellation token in the `Digest` method, and if you use Task.Run() remember to pass it as a parameter.
 
 
-## Special Injections :art:
+## Special Injections
 
 This library contains some interesting features for you to use and simplify your life.
 
@@ -147,7 +147,7 @@ class FooService : IFooService
 - if there is no service for the specified class the enumerable will be left empty.
 - if you specify a versioning method and a target version the implementations will be sorted in descending order (for example, if you have { a(1.0), b(-0.0), c{3.0} } ) and you ask for them to be injected by major version, the order will be { c, a, b }
 
-## Find a service :mag:
+## Find a service
 
 You might need to find a service inside of a StackWrapper and do some operation with it, you can do it with 
 
@@ -161,7 +161,9 @@ If you use a service class instead of an interface you could be confident the fi
 
 Differently from the [injection counterpart](#find-all-in-ienumerableiservice) no versioning is performed
 
-## Cloning a structure :busts_in_silhouette:
+
+
+## Cloning a structure 
 
 There's another faster way to initialize an asynchronous wrapper, and it's to clone the structure of an already existing one.
 
@@ -193,7 +195,7 @@ using var clonedAsyncWrapper =
 - you can override the settings on the clone passing a new one as parameter
 - when cloning, the database of instances becomes shared, meaning that if you exit/dispose of an inner wrapper, all of the instances will still be alive in the outer wrapper database, unless you specify to dispose of them when the inner wrapper gets disposed with `TrackInstantiationDiff`
 
-## Generics :inbox_tray:
+## Generics
 
 Generics are found in the namespace `StackInjector.Wrappers.Generic`
 
