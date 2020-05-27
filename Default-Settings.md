@@ -3,8 +3,10 @@
     StackInjector Wiki - Default Settings
 </h1>
 
-![Nuget](https://img.shields.io/nuget/vpre/StackInjector?logo=nuget)
+
 ![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/settings)
+![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
+![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
 
 
 ## `StackWrapperSettings.Default`

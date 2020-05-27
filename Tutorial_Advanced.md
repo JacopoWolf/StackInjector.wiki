@@ -4,15 +4,25 @@
 </h1>
 
 ![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/tutorial)
+![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
+![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
 
-- [Asynchronous Stacks](#asynchronous-stacks)
+
+- [Asynchronous Stacks :twisted_rightwards_arrows:](#asynchronous-stacks-)
   - [Basics](#basics)
   - [Your first asynchronous stack](#your-first-asynchronous-stack)
   - [Notes](#notes)
-- [Cloning a structure](#cloning-a-structure)
+- [Special Injections :art:](#special-injections-)
+  - [Access the wrapper from within](#access-the-wrapper-from-within)
+  - [Find all in `IEnumerable<IService>`](#find-all-in-ienumerableiservice)
+- [Find a service :mag:](#find-a-service-)
+- [Cloning a structure :busts_in_silhouette:](#cloning-a-structure-)
+- [Generics :inbox_tray:](#generics-)
+  - [Synchronous](#synchronous)
+  - [Asynchronous](#asynchronous)
 
 
-## Asynchronous Stacks
+## Asynchronous Stacks :twisted_rightwards_arrows:
 
 ### Basics
 
@@ -92,11 +102,13 @@ whenever you want to stop serving items, remember asyncWrapper is an `IDisposabl
 - You should check che cancellation token in the `Digest` method, and if you use Task.Run() remember to pass it as a parameter.
 
 
-## Cloning a structure
+## Special Injections :art:
 
-There's another faster way to initialize an asynchronous wrapper, and it's to clone the structure of an already existing one.
+This library contains some interesting features for you to use and simplify your life.
 
-first, to **reference** the StackWrapper **containing** the instantiated class, you can have it injected as a dependency.
+### Access the wrapper from within
+
+To **reference** the StackWrapper **containing** the instantiated class, you can have it injected as a dependency.
 
 You can do this by having a field or property of the generic structure cloning interface, valid for both sync and async wrappers
 
@@ -104,15 +116,58 @@ You can do this by having a field or property of the generic structure cloning i
 [Served]
 ICloneableCore wrapper;
 ```
-
-Or if you know the type of wrapper your class will be wrapped in, you can specify the interface. 
-
+or
 ```cs
 [Served]
-IAsyncStackWrapper asyncWrapper;
+IStackWrapper wrapper-;
 ```
 
-Then, from your entry point you can initialize a contained structure within itself, and it will share the already elaborated structure of the cloned wrapper.
+It's suggest to 
+
+
+### Find all in `IEnumerable<IService>`
+
+In some cases in your application logic you want to find **every** service implementing a given interface, or even every sub-service of a main one (for example all classes implementing *MyServiceImp*).
+
+You can achieve this easily:
+
+```cs
+[Service]
+class FooService : IFooService
+{
+    [Served]
+    IEnumerable<IFilterService> filters;
+}
+```
+
+
+**Notes**
+
+- you cannot use `IList<T>` or any other type different from `IEnumerable<T>`
+- if there is no service for the specified class the enumerable will be left empty.
+- if you specify a versioning method and a target version the implementations will be sorted in descending order (for example, if you have { a(1.0), b(-0.0), c{3.0} } ) and you ask for them to be injected by major version, the order will be { c, a, b }
+
+## Find a service :mag:
+
+You might need to find a service inside of a StackWrapper and do some operation with it, you can do it with 
+
+```cs
+wrapper.GetServices<IService>();
+```
+
+this will return an IEnumerable of every valid instantiated service implementing/extending the specified type. 
+
+If you use a service class instead of an interface you could be confident the first item will be the one you specified.
+
+Differently from the [injection counterpart](#find-all-in-ienumerableiservice) no versioning is performed
+
+## Cloning a structure :busts_in_silhouette:
+
+There's another faster way to initialize an asynchronous wrapper, and it's to clone the structure of an already existing one.
+
+
+
+From your entry point you can initialize a contained structure within itself, and it will share the already elaborated structure of the cloned wrapper.
 
 ```cs
 using var clonedWrapper = 
@@ -137,3 +192,85 @@ using var clonedAsyncWrapper =
 - cloning a wrapper when instantiating it inside another wrapper is faster, because it doesn't re-read the assembly
 - you can override the settings on the clone passing a new one as parameter
 - when cloning, the database of instances becomes shared, meaning that if you exit/dispose of an inner wrapper, all of the instances will still be alive in the outer wrapper database, unless you specify to dispose of them when the inner wrapper gets disposed with `TrackInstantiationDiff`
+
+## Generics :inbox_tray:
+
+Generics are found in the namespace `StackInjector.Wrappers.Generic`
+
+Remember you can always customize the settings of those wrappers passing a StackWrapperSettings as a parameter
+
+### Synchronous
+
+An `IStackWrapper<T>` is practically the same as the normal stackwrapper, but doesn't require `T` to be an `IStackEntryPoint`.
+
+You can initialize it with
+```cs
+using var wrapper = Injector.OutOf<IMyApplication>();
+```
+
+*the method is named OutOf to not conflict with From since they have the same signature*
+
+
+Then you choose how to start the wrapper
+
+```cs
+wrapper.Start( app => app.StartLogic() );
+```
+
+*Start* has an overload using *Func*, meaning your wrapper can also have a return value.
+
+
+### Asynchronous
+
+Differently from the synchronous counterpart, asynchronous generic stack wrappers are different from the normal ones.
+
+To begin with, you must specify a delegate with your custom logic on how to elaborate submitted items
+
+
+```cs
+// you must specify the submitted type and the return type 
+// in this example, int is the submitted type and string is the return type
+using var asyncWrapper = 
+    Injector.AsyncFrom<IMyApplication, int, string>
+    (
+        async (app, submittedItem, cancellationToken)
+            => await app.MyElaborationFunc( submittedItem, cancellationToken );
+    )
+```
+
+
+Now let's dig into a possible implementations of *IMyApplication*
+```cs
+[Service]
+class MyApplication : IMyApplication
+{
+    // other injected services here
+
+
+    public async Task<string> MyElaborationFunc( int item, CancellationToken token )
+    {
+        // always check for the cancellation token
+        if (token.IsCancellationRequested)
+            return;
+
+        var response = await this.SomeService.Request(item);
+
+        return response.ToString();
+
+    }
+}
+```
+
+
+or you can always use `Task.Run`:
+
+```cs
+using var asyncWrapper = 
+    Injector.AsyncFrom<IMyApplication, int, string>
+    (
+        async (app, item, token)
+            => await Task.Run( () => app.Elaborate(item) , token );
+    )
+```
+
+if you take this approach, **always** remember to pass the cancellation token to Task.Run.
