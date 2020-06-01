@@ -5,7 +5,7 @@
 
 
 ![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/settings)
-![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
+![Updated to](https://img.shields.io/badge/updated_for-v2.3-informational)
 ![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
 
 
