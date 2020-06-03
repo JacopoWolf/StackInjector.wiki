@@ -114,13 +114,11 @@ You can do this by having a field or property of the generic structure cloning i
 [Served]
 ICloneableCore wrapper;
 ```
-or
+or if you know the type of stackwrapper containing the class
 ```cs
 [Served]
-IStackWrapper wrapper-;
+IStackWrapper wrapper;
 ```
-
-It's suggest to 
 
 
 ### Find all in `IEnumerable<IService>`

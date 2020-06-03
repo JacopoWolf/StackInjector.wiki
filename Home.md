@@ -19,8 +19,8 @@ Here the main features of this library:
 - **Easy-to-use**
 - **Fast**, and even faster if you read the docs and get to know how to optimize development!
 - **Managed**, everything is wrapped in a `StackWrapper`
-- **Highly-customizable** injection behavior
-- **Explicit**, with `[Service]` and `[Served]` attributes required by default on classes and fields
+- **Highly-customizable** behavior with a dedicated settings class
+- **Explicit**, with `[Service]` and `[Served]` attributes required by default
 - **Simple asynchronous development**, using an `await foreach` on a `IAsyncEnumerable` of completed tasks
 - **Thread safe**
 
