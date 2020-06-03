@@ -1,13 +1,16 @@
-<h1> 
-    <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo_notext.svg" height="35px" /> 
-    StackInjector Wiki - Default Settings
-</h1>
+![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/settings?style=flat-square)
+![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational?style=flat-square)
+![Latest Version](https://img.shields.io/nuget/vpre/StackInjector?style=flat-square)
 
 
-![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/settings)
-![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
-![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
+# Default Settings References
 
+- [`StackWrapperSettings.Default`](#stackwrappersettingsdefault)
+- [`[Service]`](#service)
+- [`[Served]`](#served)
+- [`Injector.Defaults`](#injectordefaults)
+
+---
 
 ## `StackWrapperSettings.Default`
 
@@ -21,7 +24,7 @@
 | TrackInstantiationDiff (bool,**bool callDispose**) |                          bool | true          | if both this and *track instantiated objects* are true, then when disposing of this wrapper `Dispose()` will also be called on all diff instances implementing *IDispose* |
 | WhenNoMoreTasks (**method**,int)                   |           AsyncWaiting Method | Wait          |                                             behaviour for when `IAsyncStackWrapper.Elaborated()` runs out of tasks to execute                                             |
 | WhenNoMoreTasks (method,**int timer**)             |                           int | 1000          |                time in milliseconds to wait for new tasks to be submitted before exiting the `Elaborated()` loop. Bound to `AsyncWaitingMethod.WaitDelay`                 |
-| ServeIEnumerables (**bool**)                     |                          bool | true          |                                           Allows `IEnumerable<T>` to be injected with a list of every service implementing `T`                                            |
+| ServeIEnumerables (**bool**)                       |                          bool | true          |                                           Allows `IEnumerable<T>` to be injected with a list of every service implementing `T`                                            |
 
 
 

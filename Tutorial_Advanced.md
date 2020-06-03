@@ -1,11 +1,9 @@
-<h1> 
-    <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo_notext.svg" height="35px" /> 
-    StackInjector Tutorial - Advanced
-</h1>
+![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/tutorial?style=flat-square)
+![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational?style=flat-square)
+![Latest Version](https://img.shields.io/nuget/vpre/StackInjector?style=flat-square)
 
-![GitHub labels](https://img.shields.io/github/labels/jacopowolf/stackinjector/tutorial)
-![Updated to](https://img.shields.io/badge/updated_for-v2.3_and_later-informational)
-![Latest Version](https://img.shields.io/nuget/vpre/StackInjector)
+
+# StackInjector Tutorial - Advanced
 
 
 - [Asynchronous Stacks](#asynchronous-stacks)
