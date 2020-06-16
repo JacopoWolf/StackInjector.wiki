@@ -1,6 +1,8 @@
 - [HOME](Home)
-- **Tutorials**
-   - [Beginner](Tutorial_Introduction)
-   - [Advanced](Tutorial_Advanced)
-- **References**
-   - [Default Settings](Default-Settings)
+- *v 3.x*
+  - [Tutorial](_WIP)
+  - [Features](_WIP)
+  - [Default Settings](_WIP)
+- *v 2.3*
+  - [Tutorial](v2_Tutorial)
+  - [Default Settings](v2_DefaultSettings)
