@@ -137,7 +137,7 @@ var settings =
 
 Every method returns the modified settings. 
 
-See more in the [default settings](Default-Settings) page
+See more in the [default settings](https://github.com/JacopoWolf/StackInjector/wiki/Default-Settings) page
 
 
 ## Versioning
@@ -195,4 +195,4 @@ This can also be controlled with a field specific targeting method (Exact, Lates
 
 ---
 
-[continue](Tutorial_Advanced)
+[continue](https://github.com/JacopoWolf/StackInjector/wiki/Tutorial_Advanced)

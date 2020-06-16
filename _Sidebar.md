@@ -1,11 +1,6 @@
 - [HOME](Home)
-- *v 3.x*
-  - [Tutorial](v3/Tutorial)
-  - [features](v3/Features)
-  - [Default Settings](v3/DefaultSettings)
-- *v 2.3*
-  - **Tutorials**
-     - [Beginner](v2/Tutorial_Introduction)
-     - [Advanced](v2/Tutorial_Advanced)
-  - **References**
-     - [Default Settings](v2/Default-Settings)
+- **Tutorials**
+   - [Beginner](Tutorial_Introduction)
+   - [Advanced](Tutorial_Advanced)
+- **References**
+   - [Default Settings](Default-Settings)
