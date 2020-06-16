@@ -1,7 +1,7 @@
-![dotNetStandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net&style=flat-square) 
-![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp&style=flat-square)
-![GitHub](https://img.shields.io/github/license/jacopowolf/stackinjector?style=flat-square)
-![Nuget](https://img.shields.io/nuget/v/StackInjector?style=flat-square)
+![dotNetStandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net&style=for-the-badge) 
+![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp&style=for-the-badge)
+![GitHub](https://img.shields.io/github/license/jacopowolf/stackinjector?style=for-the-badge)
+![Nuget](https://img.shields.io/nuget/vpre/StackInjector?style=for-the-badge)
 
 <p align="center">
 
