@@ -1,6 +1,6 @@
 - [HOME](Home)
 - *v 3.x*
-  - [Tutorial](_WIP)
+  - [Tutorial](v3_Tutorial)
   - [Features](_WIP)
   - [Default Settings](_WIP)
 - *v 2.3*

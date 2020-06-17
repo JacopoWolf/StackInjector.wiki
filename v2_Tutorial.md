@@ -149,7 +149,7 @@ var settings =
 
 Every method returns the modified settings. 
 
-See more in the [default settings](https://github.com/JacopoWolf/StackInjector/wiki/Default-Settings) page
+See more in the [default settings](v2_DefaultSettings) page
 
 
 ## Versioning
