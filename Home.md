@@ -1,16 +1,19 @@
-![dotNetStandard2.1](https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net&style=flat-square) 
-![csharp8.0](https://img.shields.io/badge/-8.0-239120?logo=c-sharp&style=flat-square)
-![GitHub](https://img.shields.io/github/license/jacopowolf/stackinjector?style=flat-square)
-![Nuget](https://img.shields.io/nuget/v/StackInjector?style=flat-square)
+![GitHub contributors](https://img.shields.io/github/contributors-anon/jacopowolf/stackinjector?color=informational&style=flat-square)
+![Maintenance](https://img.shields.io/maintenance/yes/2020?style=flat-square)
+![GitHub open bug issues](https://img.shields.io/github/issues/jacopowolf/stackinjector/bug?style=flat-square)
+![Nuget](https://img.shields.io/nuget/v/StackInjector?logo=nuget&style=flat-square)
 
+<br/>
 <p align="center">
-
 <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo.svg" height="128" /> 
-<h1 align="center">Stack Injector Wiki</h1>
+</p>
+
+<h1 align="center">Stack Injector</h1>
 
 <p align="center">
-Simple, fast and easy-to-use dependency injection
-</p>
+<img src="https://img.shields.io/badge/-Standard_2.1-5C2D91?logo=.net&style=for-the-badge"/>
+<img src="https://img.shields.io/badge/-8.0-239120?logo=c-sharp&style=for-the-badge"/>
+<img src="https://img.shields.io/badge/made%20with-%E2%99%A5-FF69B4?style=for-the-badge"/>
 </p>
 
 ---
