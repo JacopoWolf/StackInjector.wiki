@@ -13,7 +13,7 @@
 </h1>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-3.x-733575?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/version-3.0-733575?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/made%20with-%E2%99%A5-FF69B4?style=for-the-badge"/>
 </p>
 
