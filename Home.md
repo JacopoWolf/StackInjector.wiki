@@ -1,6 +1,5 @@
 ![GitHub contributors](https://img.shields.io/github/contributors-anon/jacopowolf/stackinjector?color=informational&style=flat-square)
 ![Maintenance](https://img.shields.io/maintenance/yes/2020?style=flat-square)
-![GitHub open bug issues](https://img.shields.io/github/issues/jacopowolf/stackinjector/bug?style=flat-square)
 ![Nuget](https://img.shields.io/nuget/v/StackInjector?logo=nuget&style=flat-square)
 
 <br/>

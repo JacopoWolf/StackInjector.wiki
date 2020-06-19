@@ -2,7 +2,7 @@
 - *v 3.x*
   - [Tutorial](v3_Tutorial)
   - [Features](_WIP)
-  - [Default Settings](_WIP)
+  - [Default Settings](v3_Defaults)
 - *v 2.3*
   - [Tutorial](v2_Tutorial)
   - [Default Settings](v2_DefaultSettings)
