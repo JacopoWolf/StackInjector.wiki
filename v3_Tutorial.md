@@ -159,7 +159,7 @@ class Application
 {
     // injected services here
 
-    public async Task<string> MyLogic ( int item, CancellationToken token )
+    public async Task<string> MyLogicAsync ( int item, CancellationToken token )
     {
         if (token.IsCancellationRequested)
             return "";
@@ -176,7 +176,7 @@ class Application
 
 specify the types in the method
 ```cs
-Injector.AsyncFrom<Application,int,string>( (app,item,token) => app.MyLogic(item,token) );
+Injector.AsyncFrom<Application,int,string>( (app,item,token) => app.MyLogicAsync(item,token) );
 ```
 
 let the types be derived from the delegate
@@ -184,7 +184,7 @@ let the types be derived from the delegate
 Injector.AsyncFrom
     ( 
         (Application app, int item, CancellationToken token) 
-            => app.MyLogic(item,token) 
+            => app.MyLogicAsync(item,token) 
     );
 ```
 
