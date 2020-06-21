@@ -18,11 +18,6 @@
 </p>
 
 
----
-
-This is still a **Work in progress** and incomplete.
-
----
 
 Table of Contents
 - [Introduction](#introduction)
@@ -37,11 +32,8 @@ Table of Contents
 - [Settings](#settings)
   - [General usage](#general-usage)
   - [Assembly registration](#assembly-registration)
-  - [Global override](#global-override)
+  - [Global overrides](#global-overrides)
 - [Features](#features)
-- [Different styles](#different-styles)
-  - [Default](#default)
-  - [By Subtraction](#by-subtraction)
 
 
 
@@ -154,7 +146,7 @@ wrapper.Entry.MyLogic();
 
 ### Asynchronous 
 
-Asynchronous StackWrappers do offer a different approach: instead of calling a method you **submit** an item to be elaborated by the stack asynchronously and wait for a result (still asynchronously).
+Asynchronous StackWrappers do offer a different approach: instead of calling a method, you **submit** an item to be elaborated by the stack asynchronously and wait for a result (still asynchronously).
 
 This means that a `CancellationToken` must be managed in custom logic.
 
@@ -208,22 +200,45 @@ Remember that you can use any type you want, even a tuple to pass multiple param
 
 ## Settings
 
+To best customize the injection process, the `StackWrapperSettings` class contains a series of utilities and options to customize the whole injection process.
+
 ### General usage
+
+You cannot directly instantiate a new *StackWrapperSettings*, you must modify one of the given ones (see [default options](v3_Defaults) under settings) with a builder-like pattern, as in the following example:
+
+```cs
+var settings = 
+      StackWrapperSettings.Default
+      .TrackInstantiationDiff()
+      .VersioningMethod(ServedVersionTargetingMethod.LatestMajor)
+      .WhenNoMoreTasks(AsyncWaitingMethod.Timeout, 10000)
+
+```
+
 
 ### Assembly registration
 
-### Global override
+The injection process requires an assembly to read classes from, if you are developing your application using multiple projects, then you must register all of the used assemblies for them to work.
+
+Normally you don't have to worry about this if you use only one project and don't unset the `RegisterEntryAssembly()` option.
+
+To register a whole assembly, you just need to know a class inside of that assembly:
+```cs
+StackWrapperSettings.Default
+  .RegisterAssemblyOf<MyClassInAnotherAssembly>()
+  .RegisterAssemblyOf<MyOtherClassInAnotherAssembly>();
+```
+
+
+### Global overrides
+
+Some settings offer the option to override the preferences in the attributes of your classes. 
+
+Normally, if no preference is set in an attribute (for example the versioning method) the one specified in the settings will be used. If this attribute is set then this attribute will override the settings; but if you explicitly set the `@override` parameter to true, the preference in the StackWrapperSettings specified for the injection will be used anyway.
 
 
 ## Features
 
-see (link document here)
+This framework has some cool features that are gonna help you develop your application.
 
-todo: Versioning
-
-
-## Different styles
-
-### Default
-
-### By Subtraction
+You can find detailed explanations and a list of every feature available in the [features page](Features)

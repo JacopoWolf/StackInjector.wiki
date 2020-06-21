@@ -1,7 +1,7 @@
 - [HOME](Home)
 - *v 3.x*
   - [Tutorial](v3_Tutorial)
-  - [Features](_WIP)
+  - [Features](Features)
   - [Default Settings](v3_Defaults)
 - *v 2.3*
   - [Tutorial](v2_Tutorial)
