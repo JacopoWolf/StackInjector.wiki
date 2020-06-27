@@ -20,26 +20,83 @@
 
 ---
 
-**Work in Progress**
+**Work in Progress (wip)**
 
 ---
 
 
 Table of Contents
-- [All services of type](#all-services-of-type)
-- [Instances diff](#instances-diff)
-- [Access the wrapper](#access-the-wrapper)
-- [Cloning](#cloning)
-- [Versioning](#versioning)
+- [Injection](#injection)
+  - [Versioning](#versioning)
+  - [IEnumerable\<Type\>](#ienumerabletype)
+  - [Serve Wrapper](#serve-wrapper)
+  - [Instances diff](#instances-diff)
+- [StackWrappers](#stackwrappers)
+  - [Cloning](#cloning)
+  - [Get Services](#get-services)
 
 
 
-## All services of type
+## Injection
 
-## Instances diff
+### Versioning
 
-## Access the wrapper
+wip
 
-## Cloning
+### IEnumerable\<Type\>
 
-## Versioning
+It might happen that you want to search for every implementation of a certain service and iterate through all of them; you can do this by declaring an `IEnumerable` of the service you want injected. You can have them sorted and filtered by versioning.
+
+```cs
+[Service]
+class RequestAllFoo
+{
+    [Served]
+    IEnumerable<IFooService> foos;
+
+    // the services in this enumerable will be sorted in descending order.
+    // so for example { foo(2.4), foo(2.2), foo(2.0) }
+    [Served(TargetingMethod = ServedVersionTargetingMethod.Minor, TargetVersion = 2.0)]
+    IEnumerable<IFooService> latest_foos;
+
+
+    void DoWork ()
+    {
+        // the foo fighters
+        foreach ( var foo in this.foos )
+            foo.Fight();
+    }
+}
+```
+
+What the code above does, is to request every service implementing `IFooService` and every class extending/inheriting from those services. 
+
+You can always restrict the injected services by restricting the hierarchy, for example by requesting an `IEnumerable<SpecificFooService>`.
+
+
+### Serve Wrapper
+wip
+
+### Instances diff
+wip
+
+
+## StackWrappers
+
+### Cloning
+wip
+
+### Get Services
+
+Once injected, you can access the instances in your structure like in the following example:
+
+```cs
+var wrapper = Injector.From<IMyBaseClass>();
+
+var foos_generic = wrapper.GetServices<IMyFooService>();
+var coolFoo = wrapper.GetServices<CoolFooService>().First();
+```
+
+There isn't a *GetService* at singular, since the approach is to consider multiple possible implementations/extensions for every possible service.
+
+If you have only one implementation, you can use LINQ to request the first (and only) element of the list.
