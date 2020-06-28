@@ -28,7 +28,10 @@
 Table of Contents
 - [Injection](#injection)
   - [Versioning](#versioning)
-  - [IEnumerable\<Type\>](#ienumerabletype)
+    - [Major](#major)
+    - [Minor](#minor)
+    - [Exact](#exact)
+  - [IEnumerable\<Service\>](#ienumerableservice)
   - [Serve Wrapper](#serve-wrapper)
   - [Instances diff](#instances-diff)
 - [StackWrappers](#stackwrappers)
@@ -41,9 +44,72 @@ Table of Contents
 
 ### Versioning
 
-wip
+You can manage multiple versions of the same service implementation using a double (*major.minor* version).
 
-### IEnumerable\<Type\>
+The following example shows how to declare the version of a service:
+```cs
+[Service(Version = 1.2)]
+class MyService : IMyServiceInterface
+{
+  // implementation here
+}
+
+[Service(Version = 2.1)]
+class MyNewService : MyService
+{
+  // override of some methods
+}
+
+```
+
+This way, if we request to inject *IMyServiceInterface* and no versioning is specified, *MyService* will always be served because it's declared before *MyNewService*.
+
+Now, consider *MyNewService* to have been implemented in a second moment, and in your application you always want to always use the latest implementation available. In this case, versioning comes handy:
+
+```cs
+[Service]
+class MyApplication
+{
+  [Served(TargetingMethod = ServedVersionTargetingMethod.LatestMajor)]
+  IMyServiceInterface MyService { get; set; }
+}
+```
+
+In this example, all implementations of *IMyServiceInterface* are searched through to find the one with the latest absolute version, so an instance of *MyNewService* will be injected.
+
+There are 3 version targeting methods:
+
+#### Major
+
+Always look for the latest implementation; meaning the one with the highest version number
+
+```cs
+[Served(TargetingMethod = ServedVersionTargetingMethod.LatestMajor)]
+```
+
+#### Minor
+
+Minor versioning should also define a `TargetVersion` like in the following example:
+```cs
+[Served(TargetingMethod = ServedVersionTargetingMethod.Minor, TargetVersion = 2.0)]
+```
+This will look for the latest minor version implementation of said service; 
+In the following example services with a major version different from 2 will be ignored.
+
+If no `2.x` service is found, an `ImplementationNotFoundException` is thrown
+
+#### Exact
+
+Searches for service with the same version number
+
+```cs
+[Served(TargetingMethod = ServedVersionTargetingMethod.Exact, TargetVersion = 6.9)]
+```
+If no service with the exact version is found, an `ImplementationNotFoundException` is thrown
+
+
+
+### IEnumerable\<Service\>
 
 It might happen that you want to search for every implementation of a certain service and iterate through all of them; you can do this by declaring an `IEnumerable` of the service you want injected. You can have them sorted and filtered by versioning.
 
@@ -75,7 +141,18 @@ You can always restrict the injected services by restricting the hierarchy, for 
 
 
 ### Serve Wrapper
-wip
+
+You might need to access the wrapper of a service inside its code. 
+This can be achieved easily by first having the setting enabled (`RegisterWrapperAsService(true)`) and requesting a valid interface for your wrapper.
+
+There are multiple interfaces in the wrapper hierarchy, and depending on what you want to do, you should declare a served field with the most restricted one.
+
+- `ICloneableCore`: cloning the core of the containing wrapper.
+- `IStackWrapperCore`: access settings, search for services.
+- `IAsyncStackWrapperCore<T>`: if you know you're in an async StackWrapper and you know `T`.
+- `IStackWrapper<T>` and `IAsyncStackWrapper<TEntry, TIn, TOut>`: if you know the type of wrapper you're inside and want to access every method.
+
+Remember that if you request the wrong type of StackWrapper to be injected the implementation won't be found and an exception will be thrown.
 
 ### Instances diff
 wip
