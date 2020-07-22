@@ -18,13 +18,6 @@
 </p>
 
 
----
-
-**Work in Progress (wip)**
-
----
-
-
 Table of Contents
 - [Injection](#injection)
   - [Versioning](#versioning)
@@ -155,13 +148,41 @@ There are multiple interfaces in the wrapper hierarchy, and depending on what yo
 Remember that if you request the wrong type of StackWrapper to be injected the implementation won't be found and an exception will be thrown.
 
 ### Instances diff
-wip
+*WIP*
 
 
 ## StackWrappers
 
 ### Cloning
-wip
+If you need multiple instantiations you might consider cloning and staring the same core and instances across multiple wrappers, for performance reasons.
+
+In those cases cloning comes handy, since it allows to "clone" a wrapper and use its core and share instances.
+
+To clone a wrapper, you must call `CloneCore`, which will convert the wrapper to an intermediary object, which can then be converted to the wrapper you prefer; similarly on how you would initialize new StackWrapper using the *Injector* static class.
+
+```cs
+[Service]
+class MyClass
+{
+  [Served]
+  readonly ICloneableCore wrapper;
+
+  private IStackWrapper<MyOtherEntryClass> innerWrapper;
+  
+
+  public void MyLogic ()
+  {
+    // some logic here
+    this.innerWrapper = this.wrapper.CloneCore().ToWrapper<MyOtherEntryClass>();
+
+    innerWrapper.Entry.DoSomething(someVariable);
+
+  }
+}
+```
+
+it's also possible to use `ToAsyncWrapper<TEntry, TIn, TOut>` to convert to an *AsyncStackWrapper*.
+
 
 ### Get Services
 
