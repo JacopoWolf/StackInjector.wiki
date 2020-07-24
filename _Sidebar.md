@@ -1,5 +1,5 @@
 - [HOME](Home)
-- *v 3.x*
+- *latest*
   - [Tutorial](v3_Tutorial)
   - [Features](Features)
   - [Default Settings](v3_Defaults)
