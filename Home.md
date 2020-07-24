@@ -17,7 +17,7 @@
 
 ---
 
-Here the main features of this library:
+## Main features
 - **Easy-to-use**
 - **Fast**, and even faster if you read the docs and get to know how to optimize development!
 - **Managed**, everything is wrapped in a `StackWrapper`
@@ -28,4 +28,13 @@ Here the main features of this library:
 
 ---
 
-*look at the side-bar to navigate the wiki*
+## Wiki map
+- **v3.x**
+  - [Tutorial](v3_Tutorial) - _learn how to use this library/framework_
+  - [Features](Features) - _learn useful features_
+  - [Default Settings](v3_Defaults) - _reference for varius presets_
+
+
+- **v2.3 - obsolete**
+  - [Tutorial](v2_Tutorial)
+  - [Default Settings](v2_DefaultSettings)
