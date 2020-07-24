@@ -29,7 +29,7 @@
 ---
 
 ## Wiki map
-- **v3.x**
+- **latest** (v3.0)
   - [Tutorial](v3_Tutorial) - _learn how to use this library/framework_
   - [Features](Features) - _learn useful features_
   - [Default Settings](v3_Defaults) - _reference for varius presets_
