@@ -3,6 +3,6 @@
   - [Tutorial](v3_Tutorial)
   - [Features](Features)
   - [Default Settings](v3_Defaults)
-- v2.3
+- <del>v2.3</del>
   - [Tutorial](v2_Tutorial)
   - [Default Settings](v2_DefaultSettings)
