@@ -1,8 +1,8 @@
 - [HOME](Home)
-- *latest*
+- v3.1 *latest*
   - [Tutorial](v3_Tutorial)
   - [Features](Features)
   - [Default Settings](v3_Defaults)
-- *v 2.3*
+- v2.3
   - [Tutorial](v2_Tutorial)
   - [Default Settings](v2_DefaultSettings)
