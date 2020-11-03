@@ -1,5 +1,3 @@
-![](https://img.shields.io/nuget/v/StackInjector?logo=nuget&label=stable)
-
 ![](https://img.shields.io/nuget/vpre/StackInjector?logo=nuget&label=latest)
 
 ***
