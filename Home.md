@@ -1,7 +1,5 @@
 <br/>
 <p align="center">
-<img src="https://img.shields.io/nuget/v/StackInjector?logo=nuget&label=">
-<br><br>
 <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo.svg" height="96" />
 </p>
 
@@ -18,8 +16,8 @@
 
 ---
 
-## Wiki map
-- **latest** (v3.0)
+## Wiki
+- **latest** (v3.1)
   - [Tutorial](v3_Tutorial) - _learn how to use this library/framework_
   - [Features](Features) - _learn useful features_
   - [Default Settings](v3_Defaults) - _reference for varius presets_
