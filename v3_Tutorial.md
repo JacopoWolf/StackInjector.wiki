@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-<img src="https://img.shields.io/badge/updated_for-v3.1-733575?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/updated_for-v3.0-733575?style=for-the-badge"/>
 </p>
 
 
