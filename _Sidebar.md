@@ -1,8 +1,4 @@
-- [HOME](Home)
-- v3.1 *latest*
-  - [Tutorial](v3_Tutorial)
-  - [Features](Features)
-  - [Default Settings](v3_Defaults)
-- <del>v2.3</del>
-  - [Tutorial](v2_Tutorial)
-  - [Default Settings](v2_DefaultSettings)
+- [🏠 HOME](Home)
+- [📖 Tutorial](v3_Tutorial)
+- [✨ Features](Features)
+- [⚙️ Default Settings](v3_Defaults)
