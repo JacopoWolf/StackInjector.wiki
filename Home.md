@@ -17,12 +17,10 @@
 ---
 
 ## Wiki
-- **latest** (v3.1)
-  - [Tutorial](v3_Tutorial) - _learn how to use this library/framework_
+- **v3.x - latest**
+  - [Tutorial](Tutorial) - _learn how to use this library/framework_
   - [Features](Features) - _learn useful features_
-  - [Default Settings](v3_Defaults) - _reference for varius presets_
+  - [Default Settings](Defaults) - _reference for various presets_
 
 
-- **v2.3 - obsolete**
-  - [Tutorial](v2_Tutorial)
-  - [Default Settings](v2_DefaultSettings)
+:warning: older versions are not supported anymore.

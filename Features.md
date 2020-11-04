@@ -1,6 +1,4 @@
 <p align="center">
-<img src="https://img.shields.io/nuget/v/StackInjector?logo=nuget&label=">
-<br><br>
 <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo.svg" height="96" /> 
 </p>
 
@@ -9,7 +7,7 @@
 </h1>
 
 <p align="center">
-<img src="https://img.shields.io/badge/updated_for-3.0.x-733575?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/updated_for-3.0-733575?style=for-the-badge"/>
 </p>
 
 

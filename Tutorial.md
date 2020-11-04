@@ -1,6 +1,4 @@
 <p align="center">
-<img src="https://img.shields.io/nuget/v/StackInjector?logo=nuget&label=">
-<br><br>
 <img src="https://raw.githubusercontent.com/JacopoWolf/StackInjector/master/logo/StackInjector_logo.svg" height="96" /> 
 </p>
 
@@ -199,15 +197,14 @@ To best customize the injection process, the `StackWrapperSettings` class contai
 
 ### General usage
 
-You cannot directly instantiate a new *StackWrapperSettings*, you must modify one of the given ones (see [default options](v3_Defaults) under settings) with a builder-like pattern, as in the following example:
+You cannot directly instantiate a new *StackWrapperSettings*, you must modify one of the given ones (see [default options](Defaults) under settings) with a builder-like pattern, as in the following example:
 
 ```cs
 var settings = 
       StackWrapperSettings.Default
       .TrackInstantiationDiff()
       .VersioningMethod(ServedVersionTargetingMethod.LatestMajor)
-      .WhenNoMoreTasks(AsyncWaitingMethod.Timeout, 10000)
-
+      .WhenNoMoreTasks(AsyncWaitingMethod.Timeout, 10000);
 ```
 
 
@@ -223,6 +220,15 @@ StackWrapperSettings.Default
   .RegisterAssemblyOf<MyClassInAnotherAssembly>()
   .RegisterAssemblyOf<MyOtherClassInAnotherAssembly>();
 ```
+
+or you can lazily use:
+
+```cs
+StackWrapperSettings.Default
+  .RegisterDomain();
+```
+
+to register every non-system assembly.
 
 
 ### Global overrides

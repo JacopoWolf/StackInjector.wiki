@@ -3,6 +3,6 @@
 ***
 
 - [🏠 HOME](Home)
-- [📖 Tutorial](v3_Tutorial)
+- [📖 Tutorial](Tutorial)
 - [✨ Features](Features)
-- [⚙️ Default Settings](v3_Defaults)
+- [⚙️ Default Settings](Defaults)
