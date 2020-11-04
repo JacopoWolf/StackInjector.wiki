@@ -7,7 +7,7 @@
 </h1>
 
 <p align="center">
-<img src="https://img.shields.io/badge/updated_for-3.0.x-733575?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/updated_for-v3.0-733575?style=for-the-badge"/>
 </p>
 
 
@@ -113,6 +113,8 @@ Wrappers also implement `IDisposable`, meaning you can use the `using` keyword t
 To inject your classes you must use the `Injector` static class, which exposes methods to perform the injection process and wrap the structure into an handy **StackWrapper**, which is returned.
 
 Injection is performed starting from a base class, the **entry point** of the injection and of your logic.
+
+⚠️ your entry point can be an interface of which an implementation will be searched, or a class marked as `[Service]`
 
 
 ### Synchronous 
