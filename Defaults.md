@@ -6,10 +6,6 @@
 <i>Tutorial</i>
 </h1>
 
-<p align="center">
-<img src="https://img.shields.io/badge/updated_for-3.0-733575?style=for-the-badge"/>
-</p>
-
 
 
 Table of Contents

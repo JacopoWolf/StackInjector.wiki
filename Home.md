@@ -21,6 +21,7 @@
   - [Tutorial](Tutorial) - _learn how to use this library/framework_
   - [Features](Features) - _learn useful features_
   - [Default Settings](Defaults) - _reference for various presets_
+  - [Exceptions](Exceptions) - _common causes and solutions_
 
 
 :warning: older versions are not supported anymore.
