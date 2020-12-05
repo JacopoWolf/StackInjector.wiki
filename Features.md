@@ -14,11 +14,7 @@ Table of Contents
     - [Minor](#minor)
     - [Exact](#exact)
   - [IEnumerable\<Service\>](#ienumerableservice)
-  - [Serve Wrapper](#serve-wrapper)
   - [Instances diff](#instances-diff)
-- [StackWrappers](#stackwrappers)
-  - [Cloning](#cloning)
-  - [Get Services](#get-services)
 
 
 
@@ -122,68 +118,7 @@ What the code above does, is to request every service implementing `IFooService`
 You can always restrict the injected services by restricting the hierarchy, for example by requesting an `IEnumerable<SpecificFooService>`.
 
 
-### Serve Wrapper
 
-You might need to access the wrapper of a service inside its code. 
-This can be achieved easily by first having the setting enabled (`RegisterWrapperAsService(true)`) and requesting a valid interface for your wrapper.
-
-There are multiple interfaces in the wrapper hierarchy, and depending on what you want to do, you should declare a served field with the most restricted one.
-
-- `ICloneableCore`: cloning the core of the containing wrapper.
-- `IStackWrapperCore`: access settings, search for services.
-- `IAsyncStackWrapperCore<T>`: if you know you're in an async StackWrapper and you know `T`.
-- `IStackWrapper<T>` and `IAsyncStackWrapper<TEntry, TIn, TOut>`: if you know the type of wrapper you're inside and want to access every method.
-
-Remember that if you request the wrong type of StackWrapper to be injected the implementation won't be found and an exception will be thrown.
 
 ### Instances diff
 *WIP*
-
-
-## StackWrappers
-
-### Cloning
-If you need multiple instantiations you might consider cloning and staring the same core and instances across multiple wrappers, for performance reasons.
-
-In those cases cloning comes handy, since it allows to "clone" a wrapper and use its core and share instances.
-
-To clone a wrapper, you must call `CloneCore`, which will convert the wrapper to an intermediary object, which can then be converted to the wrapper you prefer; similarly on how you would initialize new StackWrapper using the *Injector* static class.
-
-```cs
-[Service]
-class MyClass
-{
-  [Served]
-  readonly ICloneableCore wrapper;
-
-  private IStackWrapper<MyOtherEntryClass> innerWrapper;
-  
-
-  public void MyLogic ()
-  {
-    // some logic here
-    this.innerWrapper = this.wrapper.CloneCore().ToWrapper<MyOtherEntryClass>();
-
-    innerWrapper.Entry.DoSomething(someVariable);
-
-  }
-}
-```
-
-it's also possible to use `ToAsyncWrapper<TEntry, TIn, TOut>` to convert to an *AsyncStackWrapper*.
-
-
-### Get Services
-
-Once injected, you can access the instances in your structure like in the following example:
-
-```cs
-var wrapper = Injector.From<IMyBaseClass>();
-
-var foos_generic = wrapper.GetServices<IMyFooService>();
-var coolFoo = wrapper.GetServices<CoolFooService>().First();
-```
-
-There isn't a *GetService* at singular, since the approach is to consider multiple possible implementations/extensions for every possible service.
-
-If you have only one implementation, you can use LINQ to request the first (and only) element of the list.

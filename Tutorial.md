@@ -17,6 +17,10 @@ Table of Contents
 - [The `Injector` class](#the-injector-class)
   - [Synchronous](#synchronous)
   - [Asynchronous](#asynchronous)
+- [StackWrappers](#stackwrappers)
+  - [Access from within](#access-from-within)
+  - [Cloning](#cloning)
+  - [Get Services](#get-services)
 - [Settings](#settings)
   - [General usage](#general-usage)
   - [Assembly registration](#assembly-registration)
@@ -105,11 +109,13 @@ Wrappers also implement `IDisposable`, meaning you can use the `using` keyword t
 
 ## The `Injector` class
 
-To inject your classes you must use the `Injector` static class, which exposes methods to perform the injection process and wrap the structure into an handy **StackWrapper**, which is returned.
+To inject your classes you must use the `Injector` static class, which exposes methods to perform the injection process and wrap the structure into an handy wrapper, **StackWrapper**, which is returned.
+
+*See [StackWrappers](#stackwrappers)*
 
 Injection is performed starting from a base class, the **entry point** of the injection and of your logic.
 
-⚠️ your entry point can be an interface of which an implementation will be searched, or a class marked as `[Service]`
+⚠️ your entry point can be an interface of which an implementation will be searched, or a class marked as `[Service]`.
 
 
 ### Synchronous 
@@ -188,6 +194,80 @@ Injector.AsyncFrom<Application,int,string>
 Remember that you can use any type you want, even a tuple to pass multiple parameters at once.
 
 
+
+## StackWrappers
+
+As the name suggest, StackWrappers do wrap your injected classes, exposing useful methods to manage your dependency injected instances.
+
+### Access from within
+
+You might need to access the wrapper of a service inside its code. 
+This can be achieved easily by first having the setting enabled (`RegisterWrapperAsService(true)`) and requesting a valid interface for your wrapper.
+
+There are multiple interfaces in the wrapper hierarchy, and depending on what you want to do, you should declare a served field with the most restricted one.
+
+- `ICloneableCore`: cloning the core of the containing wrapper.
+- `IStackWrapperCore`: access settings, search for services.
+- `IAsyncStackWrapperCore<T>`: if you know you're in an async StackWrapper and you know `T`.
+- `IStackWrapper<T>` and `IAsyncStackWrapper<TEntry, TIn, TOut>`: if you know the type of wrapper you're inside and want to access every method.
+
+Remember that if you request the wrong type of StackWrapper to be injected the implementation won't be found and an exception will be thrown.
+
+### Cloning
+If you need multiple instantiations you might consider cloning and sharing the same instances across different wrappers.
+
+In those cases cloning comes handy, since it allows to "clone" a wrapper and use its core and share instances.
+
+To clone a wrapper, you can call 
+- `CloneCore`: clone the wrapper and completely share core and instances
+- `DeepCloneCore`: clone only the registered types, the new object will be completely independent from the original one.
+  
+which will convert the wrapper to an intermediary object, which can then be converted to the wrapper you prefer; similarly on how you would initialize new StackWrapper using the *Injector* static class.
+
+For example:
+
+```cs
+[Service]
+class MyClass
+{
+  [Served]
+  readonly ICloneableCore wrapper;
+
+  private IStackWrapper<MyOtherEntryClass> innerWrapper;
+  
+
+  public void MyLogic ()
+  {
+    // some logic here
+    this.innerWrapper = this.wrapper.CloneCore().ToWrapper<MyOtherEntryClass>();
+
+    innerWrapper.Entry.DoSomething(someVariable);
+
+  }
+}
+```
+
+it's also possible to use `ToAsyncWrapper<TEntry, TIn, TOut>` to convert to an *AsyncStackWrapper*.
+
+
+### Get Services
+
+Once injected, you can access the instances in your structure like in the following example:
+
+```cs
+var wrapper = Injector.From<IMyBaseClass>();
+
+var foos_generic = wrapper.GetServices<IMyFooService>();
+var coolFoo = wrapper.GetServices<CoolFooService>().First();
+```
+
+There isn't *GetService* at singular, since the approach is to consider multiple possible implementations/extensions for every possible service.
+
+If you have only one implementation, you can use LINQ to request the first (and only) element of the list.
+
+If no implementation is found, an empty list is returned.
+
+
 ## Settings
 
 To best customize the injection process, the `StackWrapperSettings` class contains a series of utilities and options to customize the whole injection process.
@@ -207,25 +287,41 @@ var settings =
 
 ### Assembly registration
 
-The injection process requires an assembly to read classes from, if you are developing your application using multiple projects, then you must register all of the used assemblies for them to work.
+Registering an assembly is much like putting it's types into a whitelist for injection.
+
 
 Normally you don't have to worry about this if you use only one project and don't unset the `RegisterEntryAssembly()` option.
 
-To register a whole assembly, you just need to know a class inside of that assembly:
+
+You can register an assembly in multiple ways:
+```cs
+// registerAssemblies has params Assembly[] as input,
+// so you can simply list all of them in one place.
+StackWrapperSettings.Default
+  .RegisterAssemblies( 
+    Assembly.LoadFrom("Cool.dll"),
+    Assembly.LoadFrom("SuperCool.dll") 
+  );
+```
+
+
+or if you just need know a class inside of that assembly:
 ```cs
 StackWrapperSettings.Default
   .RegisterAssemblyOf<MyClassInAnotherAssembly>()
   .RegisterAssemblyOf<MyOtherClassInAnotherAssembly>();
 ```
 
-or you can lazily use:
+or you can lazily register every non-system assembly.
+*note: RegisterDomain takes an optional regex to filter out system assemblies*
 
 ```cs
+// ignores "^(System)|(Microsoft)"
 StackWrapperSettings.Default
   .RegisterDomain();
 ```
 
-to register every non-system assembly.
+
 
 
 ### Global overrides
