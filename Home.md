@@ -21,3 +21,4 @@
 - [Features](Features) - _learn useful features_
 - [Default Settings](Defaults) - _reference for various presets_
 - [Exceptions](Exceptions) - _common causes and solutions_
+- [Architecture](Architecture) - _how StackInjector works internally_

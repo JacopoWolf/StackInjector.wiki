@@ -7,3 +7,4 @@
 - [✨ Features](Features)
 - [⚙️ Default Settings](Defaults)
 - [:x: Exceptions](Exceptions)
+- [:triangular_ruler: Architecture](Architecture)
