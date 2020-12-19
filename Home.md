@@ -18,7 +18,9 @@
 
 ## Wiki
 - [Tutorial](Tutorial) - _learn how to use this library/framework_
+- [Examples](Examples) - _some useful references to get yourself started_
 - [Features](Features) - _learn useful features_
 - [Default Settings](Defaults) - _reference for various presets_
 - [Exceptions](Exceptions) - _common causes and solutions_
+- [Known Issues](KnownIssues) - _Unsolvable bugs_
 - [Architecture](Architecture) - _how StackInjector works internally_
