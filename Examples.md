@@ -29,8 +29,6 @@ class Foo : IFoo {
     [Served]
     WeaponService fightWith;
 
-    [Served]
-
     int Fight ( string enemy ) {
         // some logic here
     }
