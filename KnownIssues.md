@@ -6,7 +6,7 @@
 <i>Known issues</i>
 </h1>
 
-There are __0__ known issues
+There are __0__ known issues for the latest version of StackInjector
 
 | Summary | System | Status | Last Updated |
 | - | - | - | - |
