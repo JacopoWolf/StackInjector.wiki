@@ -9,16 +9,21 @@
 
 
 Table of Contents
-- [Settings](#settings)
+- [Settings v3](#settings-v3)
   - [Standard](#standard)
   - [Subtraction](#subtraction)
+- [Settings v4](#settings-v4)
+  - [Mask](#mask)
+  - [Runtime](#runtime)
+  - [Injection](#injection)
 - [Attributes](#attributes)
   - [Service](#service)
   - [Served](#served)
 
 
+## Settings v3
 
-## Settings
+:warning: `V3 is going to be deprecated soon.`
 
 ### Standard
 
@@ -48,6 +53,59 @@ Modification from the [Standard settings](#standard):
 | InjectionServingMethod |   methods | ServingMethods | **(Fields\|Properties)** |
 |                        | @override | bool           |         **true**         |
 
+
+## Settings v4
+
+settings in v4 differ from v3 in that they are modular.
+
+- **Default**
+  | option           | value    |
+  | ---------------- | -------- |
+  | MaskOptions      | Disabled |
+  | InjectionOptions | Default  |
+  | RuntimeOptions   | Default  |
+- **BySubtraction**
+  | option           | value                                              |
+  | ---------------- | -------------------------------------------------- |
+  | MaskOptions      | Disabled                                           |
+  | InjectionOptions | Default                                            |
+  |                  | `.ServingMethods(DefaultConstants.ServeAll, true)` |
+  | RuntimeOptions   | Default                                            |
+
+### Mask
+```cs
+public sealed class Mask : HashSet<Type>, IOption
+```
+
+- **WhiteList**
+- **BlackList**
+- **Disabled**
+
+### Runtime
+```cs
+public sealed class Runtime : IOption
+```
+
+- **Default**
+  | method          |        option | type                 | value  |
+  | :-------------- | ------------: | :------------------- | :----: |
+  | WhenNoMoreTasks | waitingMethod | `AsyncWaitingMethod` | `Exit` |
+  |                 |      waitTime | int                  |  500   |
+
+
+### Injection
+```cs
+public sealed class Injection : 
+```
+- **Default**
+  | method                                                 |               value                |
+  | :----------------------------------------------------- | :--------------------------------: |
+  | VersioningMethod(`ServedVersionTargetingMethod`, bool) |           `None`, false            |
+  | ServingMethod(`ServingMethods`,bool)                   | `Properties\|Fields\|Strict`,false |
+  | RemoveUnusedTypesAfterInjection(bool)                  |               false                |
+  | LimitInstancesCount(uint)                              |                128                 |
+  | ServeIEnumerables(bool)                                |                true                |
+  | TrackInstantiationDiff(bool,bool)                      |            false,false             |
 
 
 ## Attributes

@@ -56,7 +56,7 @@ Injector.From<Something>(settings); // ...
 
 ### `NotAServiceException`
 
-_Thrown when the specified class is NOT a marked with `[Service]` attribute_
+_Thrown when the specified class is NOT marked with `[Service]` attribute_
 
 **cause:**
 ```cs
