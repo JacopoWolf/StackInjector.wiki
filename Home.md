@@ -5,6 +5,9 @@
 
 <h1 align="center">Stack Injector</h1>
 
+>⚠️ v4.0.0 is under development, and the wiki has been left kind of beheind in the meantime.<br>
+> I aim to rewrite it decently once the new version has been rolled out in beta.
+
 ## Main features
 - **Easy-to-use**
 - **Fast**, and even faster if you read the docs and get to know how to optimize development!
